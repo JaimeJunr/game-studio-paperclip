@@ -1,0 +1,93 @@
+{
+  "$comment": "Source of truth. scripts/sync.py reads this, reads the agent list of Claude Code Game Studios at `upstream.ref`, and regenerates company/ (a Paperclip company package) and UPSTREAM.lock. Every upstream agent must appear in `org`, or the sync fails.",
+  "upstream": {
+    "id": "ccgs",
+    "repo": "Donchitos/Claude-Code-Game-Studios",
+    "ref": "main",
+    "license": "MIT",
+    "author": "Donchitos",
+    "agents_dir": ".claude/agents"
+  },
+  "paperclip": {
+    "repo": "paperclipai/paperclip",
+    "license": "MIT",
+    "tested_version": "2026.1202.0"
+  },
+  "company": {
+    "name": "Game Studio",
+    "slug": "game-studio",
+    "description": "A game studio run by Paperclip. Its agents are the 49 roles of Claude Code Game Studios, working inside a game repository made from that template.",
+    "goal": "Ship a game the team is proud of, one playable step at a time."
+  },
+  "project": {
+    "name": "Game",
+    "slug": "game",
+    "description": "The game repository, made from the Claude Code Game Studios template. Every agent works in it."
+  },
+  "models": {
+    "directors": ["producer", "creative-director", "technical-director"],
+    "director_model": "claude-sonnet-5-5",
+    "default_model": "claude-haiku-5-5",
+    "subagent_model": "claude-haiku-5-5"
+  },
+  "adapter": {
+    "maxTurnsPerRun": 40,
+    "timeoutSec": 900
+  },
+  "starter_team": ["producer", "creative-director", "technical-director", "game-designer", "lead-programmer", "qa-lead"],
+  "org": {
+    "producer": null,
+    "creative-director": "producer",
+    "technical-director": "producer",
+
+    "game-designer": "creative-director",
+    "art-director": "creative-director",
+    "audio-director": "creative-director",
+    "narrative-director": "creative-director",
+    "lead-programmer": "technical-director",
+    "qa-lead": "technical-director",
+    "release-manager": "producer",
+    "localization-lead": "producer",
+
+    "systems-designer": "game-designer",
+    "level-designer": "game-designer",
+    "economy-designer": "game-designer",
+    "ux-designer": "game-designer",
+    "prototyper": "game-designer",
+    "live-ops-designer": "game-designer",
+    "accessibility-specialist": "game-designer",
+    "writer": "narrative-director",
+    "world-builder": "narrative-director",
+    "technical-artist": "art-director",
+    "sound-designer": "audio-director",
+    "qa-tester": "qa-lead",
+    "community-manager": "producer",
+    "analytics-engineer": "producer",
+
+    "gameplay-programmer": "lead-programmer",
+    "engine-programmer": "lead-programmer",
+    "ai-programmer": "lead-programmer",
+    "network-programmer": "lead-programmer",
+    "tools-programmer": "lead-programmer",
+    "ui-programmer": "lead-programmer",
+    "performance-analyst": "lead-programmer",
+    "devops-engineer": "lead-programmer",
+    "security-engineer": "lead-programmer",
+
+    "godot-specialist": "lead-programmer",
+    "godot-gdscript-specialist": "godot-specialist",
+    "godot-csharp-specialist": "godot-specialist",
+    "godot-gdextension-specialist": "godot-specialist",
+    "godot-shader-specialist": "godot-specialist",
+    "unity-specialist": "lead-programmer",
+    "unity-dots-specialist": "unity-specialist",
+    "unity-shader-specialist": "unity-specialist",
+    "unity-addressables-specialist": "unity-specialist",
+    "unity-ui-specialist": "unity-specialist",
+    "unreal-specialist": "lead-programmer",
+    "ue-gas-specialist": "unreal-specialist",
+    "ue-blueprint-specialist": "unreal-specialist",
+    "ue-replication-specialist": "unreal-specialist",
+    "ue-umg-specialist": "unreal-specialist"
+  }
+}

@@ -1,0 +1,3 @@
+# Default rules only.
+[extend]
+useDefault = true
