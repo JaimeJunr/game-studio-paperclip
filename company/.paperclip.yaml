@@ -1,0 +1,492 @@
+schema: paperclip/v1
+agents:
+  producer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  creative-director:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  technical-director:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  game-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  art-director:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  audio-director:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  narrative-director:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  lead-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  qa-lead:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  release-manager:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  localization-lead:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  systems-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  level-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  economy-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ux-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  prototyper:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  live-ops-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  accessibility-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  writer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  world-builder:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  technical-artist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  sound-designer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  qa-tester:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  community-manager:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  analytics-engineer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  gameplay-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  engine-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ai-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  network-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  tools-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ui-programmer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  performance-analyst:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  devops-engineer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  security-engineer:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  godot-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  godot-gdscript-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  godot-csharp-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  godot-gdextension-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  godot-shader-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unity-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unity-dots-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unity-shader-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unity-addressables-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unity-ui-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  unreal-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ue-gas-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ue-blueprint-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ue-replication-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  ue-umg-specialist:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
