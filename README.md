@@ -123,8 +123,16 @@ team) and the Lead Programmer ran a task on Haiku (26 s):
 - CCGS hooks ran: they wrote `production/session-logs/agent-audit.log` and
   `session-cost.md` in the game repository.
 
-**Not yet shown:** a run where several agents delegate work to each other
-through Paperclip tasks, and a real game built this way.
+On 2026-12-16, with Paperclip 2026.1202.0, the six-role starter team planned
+an original open-world game in a fresh CCGS repository. One task went to the
+Producer; it split the work into five Paperclip tasks, one per role, and each
+role wrote its one-page document (brief, core loop, tech plan, prototype scope,
+QA plan) before the Producer wrote the summary. Nine runs, about four minutes
+of work, no human input. That run also found that Paperclip's default ACP
+engine bundles Claude Code 2.1.257, which refuses `claude-sonnet-5-5`, so every
+agent now uses `engine: cli` (your installed Claude Code).
+
+**Not yet shown:** a real game built this way.
 
 Known issue: Paperclip's embedded PostgreSQL needs `libicuuc.so.60`, which
 some current Linux distributions lack. Run PostgreSQL yourself and set

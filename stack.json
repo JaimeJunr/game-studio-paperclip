@@ -31,6 +31,8 @@
     "subagent_model": "claude-haiku-5-5"
   },
   "adapter": {
+    "$comment": "engine cli runs the user's installed Claude Code. Paperclip 2026.1202's default ACP engine bundles Claude Code 2.1.257, which refuses claude-sonnet-5-5 (needs 2.1.284+).",
+    "engine": "cli",
     "maxTurnsPerRun": 40,
     "timeoutSec": 900
   },
