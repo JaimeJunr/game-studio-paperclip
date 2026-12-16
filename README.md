@@ -95,10 +95,12 @@ and working folder, and adds the rules an agent needs when nobody is watching.
 
 Both packages live in `company/light/` and `company/studio/`, and both:
 
-- set CCGS `modes.automation: autonomous` in your game's `project.yaml`, so CCGS
-  skills decide and log to `production/session-logs/decision-log.md` instead of
-  stopping to ask a human nobody is watching (scope changes, file deletions and
-  schema changes still ask);
+- set CCGS `modes.automation: autonomous` in your game's `project.yaml`, so most
+  CCGS skills decide and log to `production/session-logs/decision-log.md` instead
+  of stopping to ask a human nobody is watching. Some questions still wait for
+  you on the task: scope changes, file deletions and schema changes, and every
+  decision in `/setup-engine`, `/gate-check`, `/hotfix` and `/day-one-patch`,
+  which CCGS always keeps collaborative;
 - start with one task, **Kick off the studio**, assigned to the Producer.
 
 Start with Light. To move to Studio later, import the Studio package as a new

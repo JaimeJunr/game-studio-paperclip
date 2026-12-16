@@ -19,8 +19,10 @@ for may be closed without a long explanation.
 
 ## How the packages are made
 
-`company/` is generated. Never edit it by hand: `sync.py --check` fails on any
-hand edit, locally and in CI.
+`company/` is generated. Never edit it by hand: `sync.py --check` fails on hand
+edits, locally and in CI. The one thing it cannot catch is an edited agent
+`description`: that text comes from CCGS, which the check does not download. The
+next `sync.py` run overwrites it.
 
 - `stack.json` holds the data: the org chart (`org`), models, the adapter
   settings and the presets (`presets`).
