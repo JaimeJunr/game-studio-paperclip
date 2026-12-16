@@ -21,7 +21,8 @@ hooks and deny rules in your game repository are the main guard. In scope:
 - Settings in `.paperclip.yaml` that widen what an agent can do beyond what
   the README describes.
 - `scripts/sync.py` writing outside `company/`, `local/`, `UPSTREAM.lock` or
-  the game's `project.yaml`, or running anything beyond `git clone` of CCGS.
+  the game's `project.yaml` (plus a temporary CCGS clone), or running any command
+  other than `git clone` of CCGS and `git rev-parse HEAD` in that checkout.
 - A secret committed to this repository.
 
 ## Out of scope, reported upstream
