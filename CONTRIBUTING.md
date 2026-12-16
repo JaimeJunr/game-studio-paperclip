@@ -33,7 +33,7 @@ After a change, rebuild and check:
 python3 scripts/sync.py            # fetch CCGS and rebuild company/
 python3 scripts/sync.py --check    # what CI runs
 python3 -m unittest discover -s tests
-git config core.hooksPath .githooks   # secret scan and check before each commit
+git config core.hooksPath .githooks   # check before each commit; secret scan if gitleaks is installed
 ```
 
 A new CCGS role makes the sync fail until you give it a place in `org`: that
@@ -43,7 +43,8 @@ is on purpose.
 
 - A test that fails without your change, for any change to `sync.py`.
 - `sync.py --check` and the unit tests passing.
-- No secrets. Gitleaks runs on every commit hook and in CI.
+- No secrets. CI always scans every push and pull request with Gitleaks; the
+  commit hook runs it too when `gitleaks` is installed, and skips it otherwise.
 - For a change in what agents do (rules, kickoff task, presets, models): a run
   on a real Paperclip with a fresh CCGS game, and what you saw, in the pull
   request description. "What has been tested" in the README only lists runs
