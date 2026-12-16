@@ -44,7 +44,7 @@ is on purpose.
 - A test that fails without your change, for any change to `sync.py`.
 - `sync.py --check` and the unit tests passing.
 - No secrets. CI scans every pull request and every push to `main` with Gitleaks;
-  commit hook runs it too when `gitleaks` is installed, and skips it otherwise.
+  the commit hook runs it too when `gitleaks` is installed, and skips it otherwise.
 - For a change in what agents do (rules, kickoff task, presets, models): a run
   on a real Paperclip with a fresh CCGS game, and what you saw, in the pull
   request description. "What has been tested" in the README only lists runs
