@@ -158,6 +158,7 @@ def render_paperclip_yaml(stack: dict, slugs: list[str], cwd: str | None) -> str
             "    adapter:",
             "      type: claude_local",
             "      config:",
+            f"        engine: {adapter['engine']}",
             f"        model: {model}",
             f"        maxTurnsPerRun: {adapter['maxTurnsPerRun']}",
             f"        timeoutSec: {adapter['timeoutSec']}",

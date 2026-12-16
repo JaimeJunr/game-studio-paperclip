@@ -102,6 +102,13 @@ class RenderTest(unittest.TestCase):
         for slug, block in sync.yaml_agent_blocks(yaml).items():
             self.assertIn('CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"', block, slug)
 
+    def test_every_agent_runs_on_the_installed_claude_code(self) -> None:
+        # Paperclip 2026.1202's default ACP engine bundles Claude Code 2.1.257,
+        # too old for claude-sonnet-5-5; engine cli uses the user's own install.
+        yaml = sync.render_paperclip_yaml(fake_stack(), list(ORG), cwd=None)
+        for slug, block in sync.yaml_agent_blocks(yaml).items():
+            self.assertIn("engine: cli", block, slug)
+
     def test_cwd_only_in_local_packages(self) -> None:
         stack = fake_stack()
         self.assertNotIn("cwd:", sync.render_paperclip_yaml(stack, list(ORG), cwd=None))
