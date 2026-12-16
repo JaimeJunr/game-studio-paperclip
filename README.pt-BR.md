@@ -54,5 +54,7 @@ Depois, na interface (http://127.0.0.1:3100): em **Agents**, retome cada agente
 **Tasks**, abra **Kick off the studio** e mude o status para **Todo**. Num jogo
 novo, o Producer pergunta a ideia do jogo na própria tarefa.
 
+Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md); para relatar uma falha de segurança em privado, o [SECURITY.md](SECURITY.md).
+
 Regras que o pacote acrescenta, custo, o que já foi testado, problemas
 conhecidos e como ele acompanha o CCGS estão no [README em inglês](README.md).

@@ -16,3 +16,8 @@ one-line `description` of each CCGS agent. It copies no other file from them.
 - Author: Paperclip AI
 - License: MIT
 - Used: the company package format (Agent Companies spec and `.paperclip.yaml`). Paperclip itself is installed by the user, not shipped here.
+
+The README shows Paperclip's "four pillars" diagram
+(`doc/assets/four-pillars-light.png` and `four-pillars-dark.png`, MIT, by
+Paperclip AI) by linking to it at commit `1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c`
+of the Paperclip repository. The image is not copied into this repository.
