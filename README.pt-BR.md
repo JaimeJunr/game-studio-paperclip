@@ -1,24 +1,41 @@
 # Game Studio para o Paperclip
 
 **Rode o [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
-como uma empresa no [Paperclip](https://github.com/paperclipai/paperclip).** Este
-repositório é um pacote de empresa do Paperclip: os 49 papéis do Claude Code Game
-Studios (CCGS) viram agentes do Paperclip num organograma de estúdio, e cada um
-trabalha dentro do repositório do seu jogo.
+como uma empresa no [Paperclip](https://github.com/paperclipai/paperclip) e
+acompanhe o trabalho num painel web.** Os papéis do Claude Code Game Studios
+(CCGS) viram agentes do Paperclip num organograma de estúdio. Cada agente roda o
+Claude Code dentro do repositório do seu jogo; você acompanha e dirige o
+trabalho pela interface do Paperclip.
 
 [English](README.md)
 
-## Como as peças se encaixam
+![Painel do Paperclip de um estúdio de teste depois que os agentes planejaram um jogo](docs/img/ui-dashboard.png)
 
-Nada é fork. Cada projeto continua o que é e se atualiza sozinho:
+## O que você vê na interface
 
-- **Paperclip** é o app que roda a empresa (organograma, tarefas, orçamento, aprovações). Você instala com `npx paperclipai`.
-- **CCGS** é o template do projeto do jogo (49 agentes, skills, hooks, regras de bloqueio). Fica no repositório do seu jogo.
-- **Este repositório** é o pacote que liga os dois (`company/`), importado no Paperclip.
+Sozinho, o CCGS roda numa sessão do Claude Code e você lê o terminal. Com o
+Paperclip, o estúdio trabalha por conta própria e a interface é onde você fala
+com ele:
 
-O Paperclip acorda um agente para uma tarefa e roda o Claude Code no repositório
-do jogo. O Claude Code carrega o CCGS dessa pasta: o agente recebe o arquivo do
-seu papel, os subagentes e skills do CCGS e os hooks e regras de bloqueio.
+- **Painel:** que agente está em que tarefa, o que está parado, gasto e aprovações.
+- **Tarefas:** o trabalho em árvore; no teste, o Producer dividiu uma tarefa em cinco, uma por papel.
+- **Página da tarefa:** o relatório de cada agente, as subtarefas que ele criou e as perguntas que ele faz a você, respondidas num formulário.
+- **Agentes:** cada papel com seu modelo e situação; pausar, retomar ou testar de novo.
+- **Custos:** tokens e execuções por agente, modelo e projeto, e teto mensal de gasto.
+
+As capturas estão no [README em inglês](README.md).
+
+## Duas instalações: Light e Studio
+
+| | Light | Studio |
+|---|---|---|
+| Agentes | 6: Producer, Creative Director, Technical Director, Game Designer, Lead Programmer, QA Lead | os 49 papéis do CCGS |
+| Fluxo do CCGS (`modes.rigor`) | `minimal`: brief de uma página, stories, código | `full`: documentos de design, arquitetura, épicos, sprints |
+| Para quê | testar uma ideia de jogo gastando pouco | fazer um jogo de verdade |
+
+As duas põem `modes.automation: autonomous` no `project.yaml` do jogo, para as
+skills do CCGS decidirem e registrarem a decisão em vez de esperar alguém
+responder, e já nascem com a tarefa **Kick off the studio** para o Producer.
 
 ## Começo rápido
 
@@ -28,14 +45,14 @@ Precisa de Node.js 24.11+, Python 3.9+, Git e Claude Code logado.
 gh repo create meu-jogo --template Donchitos/Claude-Code-Game-Studios --private --clone
 npx paperclipai@latest onboard --yes
 git clone https://github.com/JaimeJunr/game-studio-paperclip.git && cd game-studio-paperclip
-python3 scripts/sync.py --local --cwd "$HOME/caminho/do/meu-jogo"
-npx paperclipai company import ./local/company --target new \
-  --agents producer,creative-director,technical-director,game-designer,lead-programmer,qa-lead \
-  --dry-run
+python3 scripts/sync.py --local --preset light --cwd "$HOME/caminho/do/meu-jogo"
+npx paperclipai company import ./local/light --target new --yes
 ```
 
-Rode a importação de novo sem `--dry-run` para aplicar. Os agentes chegam
-pausados: retome-os no Paperclip e dê a primeira tarefa ao Producer.
+Depois, na interface (http://127.0.0.1:3100): em **Agents**, retome cada agente
+(se o teste de algum falhar, abra o agente e escolha **Retry now**); em
+**Tasks**, abra **Kick off the studio** e mude o status para **Todo**. Num jogo
+novo, o Producer pergunta a ideia do jogo na própria tarefa.
 
-As regras que o pacote acrescenta, o custo, o que já foi testado e como ele
-acompanha o CCGS estão no [README em inglês](README.md).
+Regras que o pacote acrescenta, custo, o que já foi testado, problemas
+conhecidos e como ele acompanha o CCGS estão no [README em inglês](README.md).

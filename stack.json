@@ -36,7 +36,23 @@
     "maxTurnsPerRun": 40,
     "timeoutSec": 900
   },
-  "starter_team": ["producer", "creative-director", "technical-director", "game-designer", "lead-programmer", "qa-lead"],
+  "presets": {
+    "$comment": "One Paperclip company package per preset, in company/<preset>/. `agents` is a list of org slugs or \"all\"; a member whose boss is left out reports to the nearest member above it. `rigor` and `automation` are the CCGS modes that `sync.py --local` writes into the game's project.yaml: autonomous keeps CCGS skills from stopping to ask a human nobody is watching.",
+    "light": {
+      "company_name": "Game Studio Light",
+      "summary": "Six roles to try a game idea cheaply: one-page brief, stories, prototype.",
+      "agents": ["producer", "creative-director", "technical-director", "game-designer", "lead-programmer", "qa-lead"],
+      "rigor": "minimal",
+      "automation": "autonomous"
+    },
+    "studio": {
+      "company_name": "Game Studio",
+      "summary": "All 49 roles for a real game: design documents, architecture, epics and sprints.",
+      "agents": "all",
+      "rigor": "full",
+      "automation": "autonomous"
+    }
+  },
   "org": {
     "producer": null,
     "creative-director": "producer",

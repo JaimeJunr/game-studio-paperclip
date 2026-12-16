@@ -1,0 +1,68 @@
+schema: paperclip/v1
+agents:
+  producer:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  creative-director:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  technical-director:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-sonnet-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  game-designer:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  lead-programmer:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
+  qa-lead:
+    adapter:
+      type: claude_local
+      config:
+        engine: cli
+        model: claude-haiku-5-5
+        maxTurnsPerRun: 40
+        timeoutSec: 900
+        env:
+          CLAUDE_CODE_SUBAGENT_MODEL: "claude-haiku-5-5"
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
