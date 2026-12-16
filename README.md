@@ -1,34 +1,64 @@
 # Game Studio for Paperclip
 
 **Run [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
-as a company in [Paperclip](https://github.com/paperclipai/paperclip).** This repo
-is a Paperclip company package: the 49 roles of Claude Code Game Studios (CCGS)
-as Paperclip agents, in a studio org chart, each working inside your game
-repository.
+as a company in [Paperclip](https://github.com/paperclipai/paperclip), and watch
+it work from a web dashboard.** The roles of Claude Code Game Studios (CCGS)
+become Paperclip agents in a studio org chart. Each agent runs Claude Code inside
+your game repository; you follow and steer the work in the Paperclip UI.
 
 [Português](README.pt-BR.md)
 
-## How the pieces fit
+![Paperclip dashboard of a test studio after the agents planned a game](docs/img/ui-dashboard.png)
 
-Nothing is forked. Each project stays what it is and updates on its own:
+## What you see in the Paperclip UI
 
-| Piece | What it is | Where it lives |
+CCGS alone runs in one Claude Code session, and you read the terminal. Under
+Paperclip the studio runs on its own and the UI is where you work with it. The
+screenshots come from a test run on 2026-12-16, where the six-role studio
+planned an original open-world game from one task.
+
+| Screen | What it shows |
+|---|---|
+| **Dashboard** (above) | Which agent is on which task, tasks in progress or blocked, spend, approvals waiting for you |
+| **Tasks** | The work as a tree: here the Producer split one task into five, one per role |
+| **Task page** | Each agent's report, the subtasks it created, and questions it asks you, answered in a form |
+| **Agents** | Every role with its model and status; pause, resume or retest one |
+| **Costs** | Tokens and runs per agent, model and project, plus monthly budgets |
+
+<table>
+<tr>
+<td><img src="docs/img/ui-tasks.png" alt="Task tree: one planning task split into five subtasks, all done"></td>
+<td><img src="docs/img/ui-task.png" alt="Task page with the Producer's reports and the subtasks it created"></td>
+</tr>
+<tr>
+<td><img src="docs/img/ui-kickoff-question.png" alt="The Producer asks the board for the game idea in a question form"></td>
+<td><img src="docs/img/ui-costs.png" alt="Costs screen with tokens per agent"></td>
+</tr>
+</table>
+
+You talk to the studio through tasks: create one with **New task**, assign it to
+a role, and read the result on the task page. When an agent needs a decision, it
+asks on the task and stops; you answer in the UI and it continues.
+
+## Two installs: Light and Studio
+
+| | Light | Studio |
 |---|---|---|
-| Paperclip | The app that runs the company: org chart, tasks, budgets, approvals | Installed with `npx paperclipai` |
-| CCGS | The game project template: 49 agents, skills, hooks, deny rules | Your game repository, made from the template |
-| This repo | The company package that connects them | `company/`, imported into Paperclip |
+| Agents | 6: Producer, Creative Director, Technical Director, Game Designer, Lead Programmer, QA Lead | All 49 CCGS roles |
+| CCGS workflow (`modes.rigor`) | `minimal`: one-page brief, stories, build | `full`: design documents, architecture, epics, sprints |
+| Use it to | Try a game idea cheaply | Make a real game |
 
-Paperclip wakes an agent for a task and runs Claude Code in your game
-repository. Claude Code loads CCGS from that folder, so the agent gets its role
-file, the CCGS subagents and skills, and the CCGS hooks and deny rules.
+Both packages live in `company/light/` and `company/studio/`, and both:
 
-```
-Paperclip task ──▶ agent "lead-programmer" (claude_local adapter)
-                     └─ claude, cwd = your game repo
-                          ├─ .claude/agents/lead-programmer.md  (its role)
-                          ├─ 49 CCGS subagents, CCGS skills
-                          └─ CCGS hooks and deny rules
-```
+- set CCGS `modes.automation: autonomous` in your game's `project.yaml`, so CCGS
+  skills decide and log to `production/session-logs/decision-log.md` instead of
+  stopping to ask a human nobody is watching (scope changes, file deletions and
+  schema changes still ask);
+- start with one task, **Kick off the studio**, assigned to the Producer.
+
+Start with Light. To move to Studio later, import the Studio package as a new
+company on the same game repository and set `modes.rigor: full` in its
+`project.yaml` (sync.py never overwrites an existing `modes:` block).
 
 ## Quick start
 
@@ -40,45 +70,68 @@ Needs Node.js 24.11+, Python 3.9+, Git and Claude Code signed in.
    gh repo create my-game --template Donchitos/Claude-Code-Game-Studios --private --clone
    ```
 
-2. **Start Paperclip** ([quickstart](https://docs.paperclip.ing/guides/getting-started/five-minute-path/)):
+2. **Start Paperclip** ([quickstart](https://docs.paperclip.ing/guides/getting-started/five-minute-path/)).
+   It opens the UI at http://127.0.0.1:3100:
 
    ```bash
    npx paperclipai@latest onboard --yes
    ```
 
-3. **Build the package for your machine.** Paperclip does not carry a working
-   directory inside a shared package, so this writes `local/company` with your
-   game's absolute path in every agent:
+3. **Build the package for your machine.** A shared package cannot carry your
+   game's path, so this writes `local/light` with it in every agent, and sets the
+   CCGS modes in your game's `project.yaml` (left alone if it already has a
+   `modes:` block):
 
    ```bash
    git clone https://github.com/JaimeJunr/game-studio-paperclip.git
    cd game-studio-paperclip
-   python3 scripts/sync.py --local --cwd "$HOME/path/to/my-game"
+   python3 scripts/sync.py --local --preset light --cwd "$HOME/path/to/my-game"
    ```
 
-4. **Import it.** Start with the six-role starter team and add roles later:
+4. **Import it:**
 
    ```bash
-   npx paperclipai company import ./local/company --target new \
-     --agents producer,creative-director,technical-director,game-designer,lead-programmer,qa-lead \
-     --dry-run
+   npx paperclipai company import ./local/light --target new --dry-run
+   npx paperclipai company import ./local/light --target new --yes
    ```
 
-   Run it again without `--dry-run` to apply. Imported agents land paused:
-   resume them in Paperclip, then give the Producer its first task.
+5. **Start the studio in the UI.** Imported agents land paused and the kickoff
+   task lands in the backlog, so nothing runs until you say so:
+   - On **Agents**, resume each agent. Paperclip first tests that each one can
+     run; if a test fails, open the agent and choose **Retry now**.
+   - On **Tasks**, open **Kick off the studio** and set its status to **Todo**.
+     The Producer reads the repository, writes `production/studio-status.md`
+     and, on a fresh game, asks you for the game idea on the task.
 
-You can also import straight from GitHub with
-`npx paperclipai company import JaimeJunr/game-studio-paperclip/company`, and
-then set each agent's working directory in the Paperclip UI.
+## How the pieces fit
+
+Nothing is forked. Each project stays what it is and updates on its own:
+
+| Piece | What it is | Where it lives |
+|---|---|---|
+| Paperclip | The app that runs the company: UI, org chart, tasks, budgets, approvals | Installed with `npx paperclipai` |
+| CCGS | The game project template: 49 agents, skills, hooks, deny rules | Your game repository, made from the template |
+| This repo | The company packages that connect them | `company/light/`, `company/studio/` |
+
+Paperclip wakes an agent for a task and runs Claude Code in your game
+repository. Claude Code loads CCGS from that folder, so the agent gets its role
+file, the CCGS subagents and skills, and the CCGS hooks and deny rules.
+
+```
+Paperclip task ──▶ agent "lead-programmer" (claude_local adapter, engine cli)
+                     └─ claude, cwd = your game repo
+                          ├─ .claude/agents/lead-programmer.md  (its role)
+                          ├─ CCGS subagents and skills
+                          └─ CCGS hooks and deny rules
+```
 
 ## Rules this package adds
 
 CCGS is built for one person in one Claude Code session. Paperclip runs agents
 with nobody watching. Every agent's instructions add four rules:
 
-- **No live user.** Where a CCGS role asks the user, the agent posts the
-  question on its task with options and a recommendation, sets the task to
-  `blocked` and stops.
+- **No live user.** Where a CCGS role asks the user, the agent asks on its task
+  with options and a recommendation, and stops until the board answers.
 - **Tasks vs documents.** Paperclip tasks decide who does what and when. The
   game's design documents, ADRs and stories stay the source of truth for what
   the game is.
@@ -99,54 +152,56 @@ of its subagents. This package sets models explicitly (`stack.json` →
   `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`
   (Claude Code 2.1.257+), which overrides the CCGS frontmatter.
 
-Set budgets per agent in Paperclip before you resume the agents.
+Every agent uses `engine: cli`, your installed Claude Code. Paperclip's default
+engine bundles Claude Code 2.1.257, which refuses `claude-sonnet-5-5`.
+
+Set budgets per agent on the **Costs** screen before you resume the agents.
 
 ## What has been tested
 
-On 2026-12-02, with Paperclip 2026.1117.0 and Claude Code 2.1.332, a
-hand-made package with three agents was imported and one agent ran a
-diagnostic task on Haiku in a fresh CCGS checkout (53 s):
+All runs used Claude Code 2.1.332.
 
-- It ran in the game folder and found its CCGS role file.
-- It saw the 49 CCGS agents as subagents and the CCGS `prototype` and `start` skills.
-- The CCGS deny rules held: `git reset --hard` was refused even though the
-  adapter skips permission prompts by default.
+- **2026-12-02, Paperclip 2026.1117.0.** A hand-made three-agent package: one
+  agent ran in a fresh CCGS checkout, found its role file, saw the CCGS
+  subagents and skills, and the CCGS deny rules refused `git reset --hard`
+  even though the adapter skips permission prompts.
+- **2026-12-03, Paperclip 2026.1202.0.** The generated package imported with no
+  warnings. The org chart, models, working directory and environment came
+  through; a CCGS subagent pinned to Opus ran on `claude-haiku-5-5`; CCGS hooks
+  wrote `production/session-logs/`.
+- **2026-12-16, Paperclip 2026.1202.0.** The six-role team got one task: plan an
+  original open-world game. The Producer split it into five Paperclip tasks,
+  one per role; each role wrote its one-page document (brief, core loop, tech
+  plan, prototype scope, QA plan) and the Producer wrote the summary. Nine runs,
+  about four minutes, no human input.
+- **2026-12-16, Light preset.** Installed on a fresh CCGS game: `project.yaml`
+  got `rigor: minimal` and `automation: autonomous`, the kickoff task arrived
+  in the backlog, and once set to Todo the Producer wrote
+  `production/studio-status.md` and asked three questions about the game idea
+  in the task's question form.
 
-On 2026-12-03, with Paperclip 2026.1202.0, the package this repo generates was
-imported (dry run of all 49 agents with no warnings, then the six-role starter
-team) and the Lead Programmer ran a task on Haiku (26 s):
+**Not yet shown:** a real game built this way, and the Studio preset at work.
 
-- The org chart, models, working directory and environment came through as
-  generated: directors on Sonnet, the rest on Haiku.
-- The CCGS `creative-director` subagent, which CCGS pins to Opus, ran on
-  `claude-haiku-5-5`: the forced subagent model works under Paperclip.
-- CCGS hooks ran: they wrote `production/session-logs/agent-audit.log` and
-  `session-cost.md` in the game repository.
+## Troubleshooting
 
-On 2026-12-16, with Paperclip 2026.1202.0, the six-role starter team planned
-an original open-world game in a fresh CCGS repository. One task went to the
-Producer; it split the work into five Paperclip tasks, one per role, and each
-role wrote its one-page document (brief, core loop, tech plan, prototype scope,
-QA plan) before the Producer wrote the summary. Nine runs, about four minutes
-of work, no human input. That run also found that Paperclip's default ACP
-engine bundles Claude Code 2.1.257, which refuses `claude-sonnet-5-5`, so every
-agent now uses `engine: cli` (your installed Claude Code).
-
-**Not yet shown:** a real game built this way.
-
-Known issue: Paperclip's embedded PostgreSQL needs `libicuuc.so.60`, which
-some current Linux distributions lack. Run PostgreSQL yourself and set
-`DATABASE_URL` if `onboard` reports that the cluster failed to start.
+- **An agent fails its test with "did not return the expected response".**
+  Paperclip asks Claude to answer `hello`. If your global `~/.claude/CLAUDE.md`
+  tells Claude to reply in another language, it may answer in that language.
+  Choose **Retry now** until it passes.
+- **`onboard` says the database cluster failed to start.** Paperclip's embedded
+  PostgreSQL needs `libicuuc.so.60`, which some current Linux distributions
+  lack. Run PostgreSQL yourself and set `DATABASE_URL`.
 
 ## Keeping up with upstream
 
-`stack.json` is the source of truth. `scripts/sync.py` reads the CCGS agent
-list at `upstream.ref`, fails if an agent is missing from `org` (so a new CCGS
-role gets a place in the org chart on purpose) and regenerates `company/` and
-`UPSTREAM.lock`. A weekly workflow opens a pull request with the result.
+`stack.json` is the source of truth: the org chart, models and the two presets.
+`scripts/sync.py` reads the CCGS agent list at `upstream.ref`, fails if an agent
+is missing from `org` (so a new CCGS role gets a place in the org chart on
+purpose) and regenerates `company/` and `UPSTREAM.lock`. A weekly workflow opens
+a pull request with the result.
 
 ```bash
-python3 scripts/sync.py            # rebuild from upstream
+python3 scripts/sync.py            # rebuild company/light and company/studio
 python3 scripts/sync.py --check    # validate company/, change nothing
 python3 -m unittest discover -s tests
 git config core.hooksPath .githooks

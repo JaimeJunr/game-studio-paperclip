@@ -19,7 +19,7 @@ def fake_stack(org: dict[str, str | None] = ORG) -> dict:
     stack = json.loads((ROOT / "stack.json").read_text())
     stack["org"] = dict(org)
     stack["models"]["directors"] = ["producer", "technical-director"]
-    stack["starter_team"] = ["producer"]
+    stack["presets"]["light"]["agents"] = ["producer", "lead-programmer"]
     return stack
 
 
@@ -116,12 +116,96 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(local.count('cwd: "/games/demo"'), len(ORG))
 
 
+class PresetTest(unittest.TestCase):
+    def test_member_whose_boss_is_left_out_reports_to_the_nearest_member_above(self) -> None:
+        org = sync.preset_org(ORG, ["producer", "lead-programmer"])
+        self.assertEqual(org, {"producer": None, "lead-programmer": "producer"})
+
+    def test_all_keeps_the_whole_org(self) -> None:
+        self.assertEqual(sync.preset_org(ORG, "all"), ORG)
+
+    def test_preset_without_the_root_is_an_error(self) -> None:
+        with self.assertRaisesRegex(SystemExit, "producer"):
+            sync.preset_org(ORG, ["lead-programmer"])
+
+    def test_preset_naming_an_unknown_agent_is_an_error(self) -> None:
+        with self.assertRaisesRegex(SystemExit, "ghost"):
+            sync.preset_org(ORG, ["producer", "ghost"])
+
+    def test_light_package_holds_only_its_agents_and_studio_holds_all(self) -> None:
+        stack, agents = fake_stack(), {s: {} for s in ORG}
+        light = sync.render_package(stack, agents, cwd=None, preset="light")
+        studio = sync.render_package(stack, agents, cwd=None, preset="studio")
+        self.assertEqual(sorted(k for k in light if k.startswith("agents/")),
+                         ["agents/lead-programmer/AGENTS.md", "agents/producer/AGENTS.md"])
+        self.assertEqual(len([k for k in studio if k.startswith("agents/")]), len(ORG))
+        self.assertIn("reportsTo: producer", light["agents/lead-programmer/AGENTS.md"])
+
+    def test_each_preset_names_its_company(self) -> None:
+        stack, agents = fake_stack(), {s: {} for s in ORG}
+        for preset in sync.presets_of(stack):
+            cfg = stack["presets"][preset]
+            files = sync.render_package(stack, agents, cwd=None, preset=preset)
+            self.assertIn(f"name: {cfg['company_name']}", files["COMPANY.md"])
+
+    def test_kickoff_task_goes_to_the_root_in_the_game_project(self) -> None:
+        files = sync.render_package(fake_stack(), {s: {} for s in ORG}, cwd=None, preset="light")
+        task = files["projects/game/tasks/kickoff/TASK.md"]
+        self.assertIn("assignee: producer", task)
+        self.assertIn("project: game", task)
+        self.assertIn("ask the board", task)  # no game idea yet: the board answers in the UI
+
+
+class ModesTest(unittest.TestCase):
+    TEMPLATE = "schema_version: 1\n\nframework:\n  version: 1.3.0\n# `/start` adds modes here\n"
+
+    def test_modes_block_sets_rigor_and_autonomous_automation(self) -> None:
+        block = sync.render_modes({"rigor": "minimal", "automation": "autonomous"})
+        self.assertIn("modes:\n  rigor: minimal\n  automation: autonomous\n", block)
+
+    def test_apply_appends_modes_to_a_fresh_project_yaml(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "project.yaml"
+            path.write_text(self.TEMPLATE)
+            note = sync.apply_modes(path, {"rigor": "full", "automation": "autonomous"})
+            text = path.read_text()
+        self.assertTrue(text.startswith(self.TEMPLATE))
+        self.assertIn("  rigor: full\n", text)
+        self.assertIn("project.yaml", note)
+
+    def test_apply_leaves_existing_modes_alone_and_says_so(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "project.yaml"
+            path.write_text(self.TEMPLATE + "modes:\n  rigor: standard\n")
+            note = sync.apply_modes(path, {"rigor": "full", "automation": "autonomous"})
+            text = path.read_text()
+        self.assertEqual(text, self.TEMPLATE + "modes:\n  rigor: standard\n")
+        self.assertIn("autonomous", note)
+
+    def test_missing_project_yaml_is_an_error_naming_the_path(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            with self.assertRaisesRegex(SystemExit, "project.yaml"):
+                sync.apply_modes(Path(t) / "project.yaml", {"rigor": "full", "automation": "autonomous"})
+
+
 class PackageTest(unittest.TestCase):
     def build(self, tmp: Path) -> Path:
         up = fake_upstream(tmp, list(ORG))
         out = tmp / "company"
-        sync.build_package(fake_stack(), sync.read_agents(up, ".claude/agents"), out, cwd=None)
-        return out
+        sync.build_all(fake_stack(), sync.read_agents(up, ".claude/agents"), out)
+        return out / "studio"
+
+    def test_one_package_folder_per_preset(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            out = self.build(Path(t)).parent
+            self.assertEqual(sorted(p.name for p in out.iterdir()), sorted(sync.presets_of(fake_stack())))
+
+    def test_check_flags_a_stray_file_outside_the_preset_folders(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            out = self.build(Path(t)).parent
+            (out / "COMPANY.md").write_text("old layout\n")
+            errors = sync.check_all(fake_stack(), out)
+            self.assertTrue(any("COMPANY.md" in e for e in errors), errors)
 
     def test_package_has_company_project_and_one_folder_per_agent(self) -> None:
         with tempfile.TemporaryDirectory() as t:
@@ -133,20 +217,20 @@ class PackageTest(unittest.TestCase):
     def test_check_passes_on_a_fresh_package(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             out = self.build(Path(t))
-            self.assertEqual(sync.check_package(fake_stack(), out), [])
+            self.assertEqual(sync.check_package(fake_stack(), out, "studio"), [])
 
     def test_check_finds_an_agent_folder_missing(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             out = self.build(Path(t))
             (out / "agents" / "lead-programmer" / "AGENTS.md").unlink()
-            errors = sync.check_package(fake_stack(), out)
+            errors = sync.check_package(fake_stack(), out, "studio")
             self.assertTrue(any("lead-programmer" in e for e in errors), errors)
 
     def test_check_finds_a_hand_edit(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             out = self.build(Path(t))
             (out / "COMPANY.md").write_text("edited by hand\n")
-            errors = sync.check_package(fake_stack(), out)
+            errors = sync.check_package(fake_stack(), out, "studio")
             self.assertTrue(any("COMPANY.md" in e for e in errors), errors)
 
     def test_rebuild_removes_agents_that_left_the_org(self) -> None:
@@ -154,7 +238,7 @@ class PackageTest(unittest.TestCase):
             out = self.build(Path(t))
             (out / "agents" / "old-role").mkdir()
             up = Path(t) / "up"
-            sync.build_package(fake_stack(), sync.read_agents(up, ".claude/agents"), out, cwd=None)
+            sync.build_all(fake_stack(), sync.read_agents(up, ".claude/agents"), out.parent)
             self.assertFalse((out / "agents" / "old-role").exists())
 
 
