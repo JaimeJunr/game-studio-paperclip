@@ -31,7 +31,7 @@ After a change, rebuild and check:
 
 ```bash
 python3 scripts/sync.py            # fetch CCGS and rebuild company/
-python3 scripts/sync.py --check    # what CI runs
+python3 scripts/sync.py --check    # CI runs this and the unit tests
 python3 -m unittest discover -s tests
 git config core.hooksPath .githooks   # check before each commit; secret scan if gitleaks is installed
 ```

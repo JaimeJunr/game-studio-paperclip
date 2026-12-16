@@ -77,7 +77,7 @@ routines and the UI. Its four pillars, from the Paperclip README:
   <img src="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-light.png" alt="The four pillars of Paperclip: task manager, org chart, agent training, agentic OS (diagram from the Paperclip project, MIT)">
 </picture>
 
-**CCGS** knows how a game gets made: 49 studio roles, about 75 skills for each
+**CCGS** knows how a game gets made: 49 studio roles, 78 skills that cover each
 phase (brief, design documents, architecture, stories, sprints, QA, release),
 engine specialists for Godot, Unity and Unreal, and hooks and deny rules that
 keep agents from destructive commands.
