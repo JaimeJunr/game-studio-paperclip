@@ -1,12 +1,28 @@
-# Game Studio for Paperclip
+<h1 align="center">Game Studio for Paperclip</h1>
 
-**Run [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
-as a company in [Paperclip](https://github.com/paperclipai/paperclip), and watch
-it work from a web dashboard.** The roles of Claude Code Game Studios (CCGS)
-become Paperclip agents in a studio org chart. Each agent runs Claude Code inside
-your game repository; you follow and steer the work in the Paperclip UI.
+<p align="center">
+  Run <a href="https://github.com/Donchitos/Claude-Code-Game-Studios">Claude Code Game Studios</a>
+  as a company in <a href="https://github.com/paperclipai/paperclip">Paperclip</a>,
+  and watch it work from a web dashboard.
+</p>
 
-[Português](README.pt-BR.md)
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &middot;
+  <a href="#two-installs-light-and-studio"><strong>Light and Studio</strong></a> &middot;
+  <a href="#what-has-been-tested"><strong>What has been tested</strong></a> &middot;
+  <a href="README.pt-BR.md"><strong>Português</strong></a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="https://github.com/JaimeJunr/game-studio-paperclip/actions/workflows/validate.yml"><img src="https://github.com/JaimeJunr/game-studio-paperclip/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
+  <a href="https://github.com/paperclipai/paperclip"><img src="https://img.shields.io/badge/tested%20on-Paperclip%202026.1202-555" alt="Tested on Paperclip 2026.1202"></a>
+  <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
+</p>
+
+The roles of Claude Code Game Studios (CCGS) become Paperclip agents in a studio
+org chart. Each agent runs Claude Code inside your game repository; you follow
+and steer the work in the Paperclip UI.
 
 ![Paperclip dashboard of a test studio after the agents planned a game](docs/img/ui-dashboard.png)
 
@@ -40,6 +56,35 @@ You talk to the studio through tasks: create one with **New task**, assign it to
 a role, and read the result on the task page. When an agent needs a decision, it
 asks on the task and stops; you answer in the UI and it continues.
 
+## This is for you if
+
+- You like CCGS but don't want to sit in one terminal answering every question.
+- You want several roles working at once, handing work to each other, while you
+  check in from a browser.
+- You want to see what each role costs, and cap it.
+- You are fine with agents deciding small things on their own and logging why.
+
+If you want to approve every step yourself, use CCGS on its own: its default
+workflow asks you before every decision and every file it writes.
+
+## What each project brings
+
+**Paperclip** runs the company: tasks, the org chart, budgets, approvals,
+routines and the UI. Its four pillars, from the Paperclip README:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-dark.png">
+  <img src="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-light.png" alt="The four pillars of Paperclip: task manager, org chart, agent training, agentic OS (diagram from the Paperclip project, MIT)">
+</picture>
+
+**CCGS** knows how a game gets made: 49 studio roles, 78 skills that cover each
+phase (brief, design documents, architecture, stories, sprints, QA, release),
+engine specialists for Godot, Unity and Unreal, and hooks and deny rules that
+keep agents from destructive commands.
+
+**This package** turns the CCGS roles into Paperclip agents, sets their models
+and working folder, and adds the rules an agent needs when nobody is watching.
+
 ## Two installs: Light and Studio
 
 | | Light | Studio |
@@ -50,10 +95,12 @@ asks on the task and stops; you answer in the UI and it continues.
 
 Both packages live in `company/light/` and `company/studio/`, and both:
 
-- set CCGS `modes.automation: autonomous` in your game's `project.yaml`, so CCGS
-  skills decide and log to `production/session-logs/decision-log.md` instead of
-  stopping to ask a human nobody is watching (scope changes, file deletions and
-  schema changes still ask);
+- set CCGS `modes.automation: autonomous` in your game's `project.yaml`, so most
+  CCGS skills decide and log to `production/session-logs/decision-log.md` instead
+  of stopping to ask a human nobody is watching. Some questions still wait for
+  you on the task: scope changes, file deletions and schema changes, and every
+  decision in `/setup-engine`, `/gate-check`, `/hotfix` and `/day-one-patch`,
+  which CCGS always keeps collaborative;
 - start with one task, **Kick off the studio**, assigned to the Producer.
 
 Start with Light. To move to Studio later, import the Studio package as a new
@@ -206,6 +253,13 @@ python3 scripts/sync.py --check    # validate company/, change nothing
 python3 -m unittest discover -s tests
 git config core.hooksPath .githooks
 ```
+
+## Contributing and security
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): what belongs here and what belongs
+  upstream, how to change the packages, and the checks a pull request must pass.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately, and what
+  is in scope.
 
 ## License
 

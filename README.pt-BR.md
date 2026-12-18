@@ -35,7 +35,9 @@ As capturas estão no [README em inglês](README.md).
 
 As duas põem `modes.automation: autonomous` no `project.yaml` do jogo, para as
 skills do CCGS decidirem e registrarem a decisão em vez de esperar alguém
-responder, e já nascem com a tarefa **Kick off the studio** para o Producer.
+responder, e já nascem com a tarefa **Kick off the studio** para o Producer. Ainda esperam por
+você: mudança de escopo, apagar arquivo, mudança de schema e tudo em
+`/setup-engine`, `/gate-check`, `/hotfix` e `/day-one-patch`.
 
 ## Começo rápido
 
@@ -53,6 +55,8 @@ Depois, na interface (http://127.0.0.1:3100): em **Agents**, retome cada agente
 (se o teste de algum falhar, abra o agente e escolha **Retry now**); em
 **Tasks**, abra **Kick off the studio** e mude o status para **Todo**. Num jogo
 novo, o Producer pergunta a ideia do jogo na própria tarefa.
+
+Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md); para relatar uma falha de segurança em privado, o [SECURITY.md](SECURITY.md).
 
 Regras que o pacote acrescenta, custo, o que já foi testado, problemas
 conhecidos e como ele acompanha o CCGS estão no [README em inglês](README.md).
